@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōhi — Únete a la lista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0c0b09; --bg-card: #141210; --gold: #c9a84c; --gold-dim: #8a6f2e;
+      --text: #e8e0d0; --text-muted: #7a7060; --border: #2a2520;
+      --error: #c0503a; --success: #5a9a6a;
+    }
+    html, body { min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; min-height: 100vh; }
+    .back { position: fixed; top: 1.5rem; left: 1.5rem; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .back:hover { color: var(--gold); }
+    .card { width: 100%; max-width: 400px; background: var(--bg-card); border: 1px solid var(--border); padding: 2.5rem 2rem; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2rem; text-align: center; margin-bottom: 0.25rem; }
+    .logo span { color: var(--gold); }
+    .tagline { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-muted); text-align: center; margin-bottom: 2rem; }
+    h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 1.1rem; color: var(--text-muted); text-align: center; margin-bottom: 1.75rem; }
+    .field { margin-bottom: 1.1rem; }
+    label { display: block; font-size: 0.7rem; letter-spacing: 0.18em; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase; }
+    input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; font-size: 0.9rem; padding: 0.65rem 0.85rem; outline: none; transition: border-color 0.2s; }
+    input:focus { border-color: var(--gold-dim); }
+    input::placeholder { color: var(--text-muted); opacity: 0.5; }
+    .btn { width: 100%; margin-top: 0.5rem; padding: 0.85rem; background: var(--gold); color: var(--bg); border: none; font-family: 'Noto Sans JP', sans-serif; font-weight: 400; font-size: 0.78rem; letter-spacing: 0.2em; cursor: pointer; transition: background 0.2s; }
+    .btn:hover:not(:disabled) { background: #d9b85c; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .msg { margin-top: 1.25rem; padding: 0.8rem 1rem; font-size: 0.82rem; line-height: 1.6; display: none; }
+    .msg.error { border-left: 2px solid var(--error); color: #e07060; background: rgba(192,80,58,0.08); }
+    .msg.success { border-left: 2px solid var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); text-align: center; }
+    .msg.visible { display: block; }
+    .success-pos { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; display: block; margin-top: 0.25rem; }
+    .footer-link { text-align: center; margin-top: 1.5rem; font-size: 0.75rem; color: var(--text-muted); }
+    .footer-link a { color: var(--gold-dim); text-decoration: none; }
+    .footer-link a:hover { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back">← Volver</a>
+  <div class="card">
+    <div class="logo">K<span>ō</span>hi</div>
+    <p class="tagline">コーヒー &nbsp;·&nbsp; Waitlist</p>
+    <h2>Reserva tu lugar</h2>
+    <form id="form">
+      <div class="field"><label for="name">Nombre</label><input id="name" type="text" placeholder="Tu nombre" autocomplete="name" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="tu@email.com" autocomplete="email" required></div>
+      <div class="field"><label for="password">Contraseña</label><input id="password" type="password" placeholder="Mínimo 6 caracteres" required></div>
+      <div class="field"><label for="confirm">Confirmar contraseña</label><input id="confirm" type="password" placeholder="Repite la contraseña" required></div>
+      <button class="btn" type="submit">UNIRME A LA LISTA</button>
+    </form>
+    <div id="msg" class="msg"></div>
+    <p class="footer-link">¿Ya tienes cuenta? <a href="login.html">Iniciar sesión</a></p>
+  </div>
+  <script>
+    const form = document.getElementById('form');
+    const msg  = document.getElementById('msg');
+    function showMsg(text, type) { msg.innerHTML = text; msg.className = `msg ${type} visible`; }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+      if (password !== confirm) return showMsg('Las contraseñas no coinciden.', 'error');
+      if (password.length < 6) return showMsg('La contraseña debe tener al menos 6 caracteres.', 'error');
+      const btn = form.querySelector('.btn');
+      btn.disabled = true; btn.textContent = 'PROCESANDO…';
+      try {
+        const res = await fetch('/api/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password }) });
+        const data = await res.json();
+        if (!res.ok) { showMsg(data.error || 'Error al registrar.', 'error'); btn.disabled = false; btn.textContent = 'UNIRME A LA LISTA'; return; }
+        form.style.display = 'none';
+        showMsg(`¡Estás en la lista!<span class="success-pos">#${data.position}</span>Tu posición ha sido reservada.`, 'success');
+      } catch { showMsg('No se pudo conectar con el servidor.', 'error'); btn.disabled = false; btn.textContent = 'UNIRME A LA LISTA'; }
+    });
+  </script>
+</body>
+</html>

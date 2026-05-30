@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōhi — Café de especialidad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0c0b09;
+      --bg-card:   #141210;
+      --gold:      #c9a84c;
+      --gold-dim:  #8a6f2e;
+      --text:      #e8e0d0;
+      --text-muted:#7a7060;
+      --border:    #2a2520;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .kana {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--gold-dim);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(4rem, 12vw, 9rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    h1 span { color: var(--gold); }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold-dim);
+      margin: 2.5rem auto;
+      opacity: 0.6;
+    }
+
+    .philosophy {
+      max-width: 38ch;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .actions {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary { background: var(--gold); color: var(--bg); }
+    .btn-primary:hover { background: #d9b85c; }
+    .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--gold-dim); color: var(--text); }
+
+    footer {
+      position: fixed;
+      bottom: 2rem;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      opacity: 0.4;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kana">コーヒー &nbsp;·&nbsp; Especialidad japonesa</p>
+    <h1>K<span>ō</span>hi</h1>
+    <p class="subtitle">Café de especialidad. Próxima apertura.</p>
+    <div class="divider"></div>
+    <p class="philosophy">
+      Cada taza es un gesto de atención.<br>
+      Granos de origen único, preparados con la<br>
+      precisión del ritual y la calidez de lo cotidiano.
+    </p>
+    <div class="actions">
+      <a href="register.html" class="btn btn-primary">Unirme a la lista</a>
+      <a href="login.html"    class="btn btn-ghost">Ya tengo cuenta</a>
+    </div>
+  </main>
+  <footer>© 2026 Kōhi &nbsp;·&nbsp; Apertura próximamente</footer>
+</body>
+</html>

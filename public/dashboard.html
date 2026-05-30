@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kōhi — Mi lugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0c0b09; --bg-card: #141210; --gold: #c9a84c; --gold-dim: #8a6f2e;
+      --text: #e8e0d0; --text-muted: #7a7060; --border: #2a2520;
+    }
+    html, body { min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', sans-serif; font-weight: 300; }
+    body { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; min-height: 100vh; }
+    header { position: fixed; top: 0; left: 0; right: 0; padding: 1.25rem 2rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); background: var(--bg); z-index: 10; }
+    .header-logo { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 1.4rem; color: var(--text); }
+    .header-logo span { color: var(--gold); }
+    .logout { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--text-muted); background: none; border: 1px solid var(--border); padding: 0.4rem 0.9rem; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; transition: all 0.2s; }
+    .logout:hover { border-color: var(--gold-dim); color: var(--text); }
+    .page { width: 100%; max-width: 480px; padding-top: 5rem; }
+    #loading { text-align: center; color: var(--text-muted); font-size: 0.8rem; letter-spacing: 0.2em; }
+    #content { display: none; }
+    .greeting { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic; font-size: 1rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .name { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2rem; color: var(--text); margin-bottom: 2rem; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); padding: 2rem; margin-bottom: 1rem; }
+    .card-label { font-size: 0.68rem; letter-spacing: 0.22em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem; }
+    .position-display { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .pos-num { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 300; color: var(--gold); line-height: 1; }
+    .pos-of { font-size: 0.85rem; color: var(--text-muted); line-height: 1; }
+    .pos-of strong { color: var(--text); font-weight: 300; }
+    .progress-bar { width: 100%; height: 3px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold)); transition: width 1s cubic-bezier(0.4,0,0.2,1); width: 0%; }
+    .progress-hint { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; letter-spacing: 0.05em; }
+    .qr-card { background: var(--bg-card); border: 1px solid var(--border); padding: 2rem; display: flex; align-items: center; gap: 1.5rem; }
+    .qr-box { flex-shrink: 0; width: 80px; height: 80px; background: var(--bg); border: 1px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; position: relative; }
+    .qr-box::before, .qr-box::after { content: ''; position: absolute; width: 12px; height: 12px; border: 1px solid var(--gold); }
+    .qr-box::before { top: 4px; left: 4px; border-right: none; border-bottom: none; }
+    .qr-box::after { bottom: 4px; right: 4px; border-left: none; border-top: none; }
+    .qr-label { font-family: monospace; font-size: 0.6rem; color: var(--gold); letter-spacing: 0.1em; }
+    .qr-info { flex: 1; }
+    .qr-info p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+    #error-state { display: none; text-align: center; color: #e07060; font-size: 0.85rem; padding: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-logo">K<span>ō</span>hi</div>
+    <button class="logout" id="logout">SALIR</button>
+  </header>
+  <div class="page">
+    <div id="loading">Cargando…</div>
+    <div id="error-state"></div>
+    <div id="content">
+      <p class="greeting">Hola de nuevo,</p>
+      <h1 class="name" id="user-name"></h1>
+      <div class="card">
+        <p class="card-label">Tu posición en la lista</p>
+        <div class="position-display">
+          <span class="pos-num" id="pos-num">—</span>
+          <span class="pos-of">de <strong id="pos-total">—</strong> personas</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="progress-hint" id="progress-hint"></p>
+      </div>
+      <div class="qr-card">
+        <div class="qr-box"><span class="qr-label" id="qr-label">QR-??</span></div>
+        <div class="qr-info">
+          <p class="card-label">Código de acceso</p>
+          <p>Presenta este código en la apertura para reclamar tu lugar como miembro fundador.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const token = localStorage.getItem('kohi_token');
+    if (!token) window.location.href = 'login.html';
+    document.getElementById('logout').addEventListener('click', () => { localStorage.removeItem('kohi_token'); window.location.href = 'index.html'; });
+    async function load() {
+      try {
+        const res = await fetch('/api/me', { headers: { Authorization: `Bearer ${token}` } });
+        if (res.status === 401) { localStorage.removeItem('kohi_token'); window.location.href = 'login.html'; return; }
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+        document.getElementById('user-name').textContent = data.name;
+        document.getElementById('pos-num').textContent = `#${data.position}`;
+        document.getElementById('pos-total').textContent = data.total;
+        document.getElementById('qr-label').textContent = `QR-${String(data.position).padStart(4,'0')}`;
+        const pct = Math.round(((data.total - data.position + 1) / data.total) * 100);
+        setTimeout(() => { document.getElementById('progress-fill').style.width = `${pct}%`; }, 100);
+        const ahead = data.position - 1;
+        document.getElementById('progress-hint').textContent = ahead === 0 ? 'Eres el primero en la lista.' : `${ahead} ${ahead === 1 ? 'persona' : 'personas'} delante de ti.`;
+      } catch { document.getElementById('loading').style.display = 'none'; const el = document.getElementById('error-state'); el.style.display = 'block'; el.textContent = 'No se pudo cargar la información. Intenta más tarde.'; }
+    }
+    load();
+  </script>
+</body>
+</html>
